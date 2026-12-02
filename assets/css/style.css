@@ -126,7 +126,10 @@ p:last-child { margin-bottom: 0; }
 .menu-panel li a { display: flex; align-items: center; justify-content: space-between; padding: 16px 0; font-family: var(--head); font-size: 28px; font-weight: 700; line-height: 1.2; letter-spacing: -.02em; }
 .menu-panel li a::after { content: "\f061"; font-family: "Font Awesome 6 Free"; font-weight: 900; font-size: 16px; color: var(--sky); }
 .menu-panel li a.active { color: var(--sky); }
-.menu-panel .social a { border-color: rgba(255, 255, 255, .2); color: #fff; }
+.menu-panel ul.social { gap: 12px; margin: 0; }
+.menu-panel .social li { overflow: visible; border-bottom: 0; }
+.menu-panel .social a { display: grid; place-items: center; justify-content: center; width: 48px; height: 48px; padding: 0; border-color: rgba(255, 255, 255, .25); font-family: inherit; font-size: 18px; color: #fff; }
+.menu-panel .social a::after { content: none; }
 
 /* ---------- Snow ---------- */
 canvas.snow { position: absolute; inset: 0; z-index: 1; width: 100%; height: 100%; pointer-events: none; }
