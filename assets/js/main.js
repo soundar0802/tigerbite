@@ -158,20 +158,23 @@
         });
     }
 
-    /* ---------- Allergy popup (home, once per session) ---------- */
+    /* ---------- Allergy popup (home: first visit + every refresh, not when navigating back) ---------- */
     var modal = document.getElementById("allergyPopup");
     var KEY = "tigerbiteAllergyPopupSeen";
     function closeModal() {
         modal.classList.remove("is-open");
         modal.setAttribute("aria-hidden", "true");
         unlock();
-        try { sessionStorage.setItem(KEY, "1"); } catch (e) {}
     }
     function maybePopup() {
         if (!modal) return;
-        var seen = false;
-        try { seen = sessionStorage.getItem(KEY) === "1"; } catch (e) {}
-        if (seen) return;
+        var isReload = false, seen = false;
+        try {
+            var nav = performance.getEntriesByType("navigation")[0];
+            isReload = nav ? nav.type === "reload" : (performance.navigation && performance.navigation.type === 1);
+        } catch (e) {}
+        try { seen = sessionStorage.getItem(KEY) === "1"; sessionStorage.setItem(KEY, "1"); } catch (e) {}
+        if (seen && !isReload) return;
         setTimeout(function () {
             modal.classList.add("is-open");
             modal.setAttribute("aria-hidden", "false");
