@@ -592,3 +592,9 @@ canvas.snow--global { position: fixed; inset: 0; z-index: 1100; width: 100vw; he
     .f-card__btns, .f-card--feature .f-card__btns, .f-card--row .f-card__btns { padding-top: 16px; }
     .f-card--feature .f-card__img::after { background: linear-gradient(180deg, rgba(0, 45, 77, 0) 50%, rgba(0, 45, 77, .55) 80%, var(--navy) 100%); }
 }
+
+/* small mobile: "Festive Flavours" on one line */
+@media (max-width: 575.98px) {
+    .xmas-title { font-size: min(44px, calc((100vw - 40px) / 8.6)); white-space: nowrap; }
+    .xmas-title span { display: inline; }
+}
